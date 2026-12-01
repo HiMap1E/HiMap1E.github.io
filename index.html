@@ -46,9 +46,10 @@ nav ul a b{color:var(--acc);font-weight:500;margin-right:6px;font-variant-numeri
 .hero{padding-top:clamp(24px,4vw,56px)}
 .name{grid-column:1/-1;font-weight:800;font-size:clamp(60px,14.5vw,186px);line-height:.84;letter-spacing:-.035em;margin-left:-.045em;padding-bottom:clamp(24px,3vw,40px)}
 .name span{color:var(--acc)}
-.top{grid-column:1/-1;border-top:2px solid var(--rule);padding-top:20px}
+.top{grid-column:1/-1;border-top:2px solid var(--rule);padding-top:24px}
 .role{grid-column:1/4;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:16px;line-height:1.35;color:var(--acc)}
-.lede{grid-column:4/10;font-family:"Inter Tight",sans-serif;font-weight:500;font-size:clamp(20px,1.9vw,24px);line-height:1.3;letter-spacing:-.01em;margin:0}
+.lede b{color:var(--ink);font-weight:700}
+.lede{grid-column:4/10;color:var(--mute);font-family:"Inter Tight",sans-serif;font-weight:500;font-size:clamp(20px,1.9vw,24px);line-height:1.3;letter-spacing:-.01em;margin:0}
 .cta{grid-column:4/10;display:flex;flex-wrap:wrap;align-items:flex-start;align-self:start;gap:12px;margin-top:28px}
 .facts{grid-column:10/-1;grid-row:1/3;margin:0}
 .facts div{padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid var(--hair)}
@@ -64,13 +65,13 @@ nav ul a b{color:var(--acc);font-weight:500;margin-right:6px;font-variant-numeri
 .fig b em{font-style:normal;color:var(--acc)}
 .fig b small{font-size:.38em;letter-spacing:-.01em;margin-left:.15em;font-weight:700}
 .fig span{display:block;margin-top:10px;font-size:13px;color:var(--mute);max-width:24ch}
-.aff{margin-top:20px;border-top:2px solid var(--rule);padding-top:20px}
+.aff{margin-top:24px;border-top:2px solid var(--rule);padding-top:24px}
 .aff li{grid-column:span 3;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(17px,1.6vw,21px);letter-spacing:-.015em;line-height:1.2}
 .aff li+li{border-left:1px solid var(--hair);padding-left:12px;margin-left:-12px}
 .aff span{display:block;font-family:Inter,sans-serif;font-weight:400;font-size:13px;letter-spacing:0;color:var(--mute);margin-bottom:4px}
-section.sec{padding-top:20px}
+section.sec{padding-top:24px}
 .main>.row:last-child{padding-bottom:0}
-.sec>.grid{border-top:2px solid var(--rule);padding-top:20px;width:calc(min(1240px,100%) - 2 * max(4vw,16px));margin-inline:auto;padding-left:0;padding-right:0}
+.sec>.grid{border-top:2px solid var(--rule);padding-top:24px;width:calc(min(1240px,100%) - 2 * max(4vw,16px));margin-inline:auto;padding-left:0;padding-right:0}
 .lbl{grid-column:1/4;align-self:start}
 @media(min-width:1001px){.lbl{position:sticky;top:76px}}
 .no{display:block;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:16px;color:var(--acc);font-variant-numeric:tabular-nums;margin-bottom:6px}
@@ -125,8 +126,8 @@ section.sec{padding-top:20px}
 .legend i.k{background:var(--ink);height:4px}
 .legend i.d{width:12px;height:12px;border-radius:50%;background:var(--ink)}
 .legend i.r{width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
-.contact{margin-top:20px;background:var(--band);color:#fff}
-.contact .grid{padding-top:20px;padding-bottom:clamp(48px,6vw,88px);border-top:2px solid #fff}
+.contact{margin-top:24px;background:var(--band);color:#fff}
+.contact .grid{padding-top:24px;padding-bottom:clamp(48px,6vw,88px);border-top:2px solid #fff}
 .contact .wrap{padding-top:clamp(40px,5vw,72px)}
 .contact .no{color:#fff}
 .contact .lbl h2{color:#fff}
@@ -230,7 +231,7 @@ nav ul a b{display:none}
     </div>
     <div class="grid top">
       <p class="role">Pharmacovigilance<br>Genomics research<br>Data analysis</p>
-      <p class="lede">Drug development Master's student at Université Paris-Saclay. I have processed 1,100+ safety cases in pharmacovigilance at Zambon and spent nearly three years in genomics research at the Chinese Academy of Sciences, building the data pipelines behind it.</p>
+      <p class="lede">Drug development Master's student at <b>Université Paris-Saclay</b>. I have processed <b>1,100+ safety cases</b> in <b>pharmacovigilance at Zambon</b> and spent nearly three years in <b>genomics research</b> at the <b>Chinese Academy of Sciences</b>, building the <b>data pipelines</b> behind it.</p>
       <dl class="facts">
         <div><dt>Available</dt><dd>From May 2027, <span style="white-space:nowrap">3–4 month</span> internship</dd></div>
         <div><dt>Based in</dt><dd>Paris, France</dd></div>
@@ -343,9 +344,9 @@ nav ul a b{display:none}
       <div class="row">
         <div class="meta"><b>Leadership</b></div>
         <ul class="text bul">
-          <li>Class Representative, Master D²HP, Paris-Saclay (2026 – now); built the class's <a href="https://d2hp-calendar.yuhaohe.com">course calendar</a> on the Google Calendar API</li>
+          <li>Class Representative, Master D²HP, Paris-Saclay (2026 – now); built the class's <a href="https://d2hp-calendar.yuhaohe.com">course calendar</a> on GitHub and Google Calendar API</li>
           <li>Class Representative, BSc, Shanghai Normal University (2022 – 2026)</li>
-          <li>Head of Arts and Culture, Student Union (2022 – 2024); organised events for 50+ participants</li>
+          <li>Head of Arts and Culture Department, Student Union (2022 – 2024); organised events for 500+ participants</li>
         </ul>
       </div>
       <div class="row"><div class="meta"><b>Interests</b></div><p class="text">Volunteering, Portuguese, trail running, orienteering, photography, graphic design</p></div>
@@ -381,7 +382,7 @@ nav ul a b{display:none}
     </div>
     <div class="grid top">
       <p class="role">Pharmacovigilance<br>Recherche en génomique<br>Analyse de données</p>
-      <p class="lede">En Master de développement du médicament à l’Université Paris-Saclay. J’ai traité plus de 1&#8239;100 cas de pharmacovigilance chez Zambon et mené près de trois ans de recherche en génomique à l’Académie chinoise des sciences, en développant les pipelines de données associés.</p>
+      <p class="lede">En Master de développement du médicament à l’<b>Université Paris-Saclay</b>. J’ai traité <b>plus de 1&#8239;100 cas</b> de <b>pharmacovigilance chez Zambon</b> et mené près de trois ans de <b>recherche en génomique</b> à l’<b>Académie chinoise des sciences</b>, en développant les <b>pipelines de données</b> associés.</p>
       <dl class="facts">
         <div><dt>Disponibilité</dt><dd>À partir de mai 2027, stage de 3 à 4 mois</dd></div>
         <div><dt>Ville</dt><dd>Paris, France</dd></div>
@@ -493,9 +494,9 @@ nav ul a b{display:none}
       <div class="row">
         <div class="meta"><b>Engagement</b></div>
         <ul class="text bul">
-          <li>Délégué de promotion, Master D²HP, Paris-Saclay (depuis 2026)&#8239;; création du <a href="https://d2hp-calendar.yuhaohe.com">calendrier des cours</a> de la promotion via l’API Google Calendar</li>
+          <li>Délégué de promotion, Master D²HP, Paris-Saclay (depuis 2026)&#8239;; création du <a href="https://d2hp-calendar.yuhaohe.com">calendrier des cours</a> de la promotion avec GitHub et l’API Google Calendar</li>
           <li>Délégué de promotion, licence, Université normale de Shanghai (2022 – 2026)</li>
-          <li>Responsable Arts et Culture, bureau des étudiants (2022 – 2024)&#8239;; organisation d’événements de plus de 50 participants</li>
+          <li>Responsable du département Arts et Culture, bureau des étudiants (2022 – 2024)&#8239;; organisation d’événements de plus de 500 participants</li>
         </ul>
       </div>
       <div class="row"><div class="meta"><b>Centres d’intérêt</b></div><p class="text">Bénévolat, portugais, trail, course d’orientation, photographie, design graphique</p></div>
