@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuhao He</title>
+<meta name="description" content="Yuhao He: drug development Master's student at Université Paris-Saclay with nine months of pharmacovigilance experience (1,100+ ICSRs). Pharmacovigilance, genomics research and data analysis. Available for a 3- to 4-month internship from May 2027.">
+<script>{let l='en';try{const h=location.hash.slice(1);const saved=localStorage.getItem('lang');if(h==='fr'||['haut','formation','industrie','recherche','competences','contact-fr'].includes(h))l='fr';else if(h==='en')l='en';else if(saved)l=saved;else if((navigator.language||'').toLowerCase().startsWith('fr'))l='fr'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  formal: a short Swiss editorial CV for industry and lab recruiters; objective, exact, generous white space
+   IDEA   International Typographic Style printed résumé: one 12-column grid, a 3-column hanging margin for numbered section heads, content on columns 4–12, flush left, ragged right
+   PICTURE the name set as a poster across the full width, with a ruled row of four key figures under it
+   COLOUR white paper, black ink, Swiss red #e3001b for numbers, markers and the closing band; night: near-black paper, warm white ink, lighter red
+   TYPE   Inter Tight 800 display + Inter text; scale 13 / 16 / 20 / 24 / 36 / display
+   LAYOUT laptop: name full width, then margin | lede | facts on lines 1, 4, 10; every section: number + title in cols 1–3, meta in 4–6, text in 7–12. phone: one column in reading order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#0d0d0d,#f2eeec);--mute:light-dark(#5e5e5e,#a8a4a2);--rule:light-dark(#0d0d0d,#f2eeec);--hair:light-dark(#d8d8d8,#353535);--acc:light-dark(#e3001b,#ff5a66);--tint:light-dark(#f5f5f3,#1c1b1b);--band:#e3001b;--g:24px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-family:"Inter Tight",Inter,Helvetica,Arial,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;font-weight:700}
+p{margin:0 0 .8em}
+ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.mute{color:var(--mute)}
+.small{font-size:13px;line-height:1.45}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .grid{align-items:center;min-height:56px}
+html:not([data-lang=fr]) [data-l=fr],html[data-lang=fr] [data-l=en]{display:none !important}
+.mark{grid-column:1/4;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:17px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark i{width:14px;height:14px;background:var(--acc)}
+nav ul{grid-column:4/11;display:flex;flex-wrap:wrap;gap:0 24px;font-size:15px}
+nav ul a{text-decoration:none;display:inline-block;padding:10px 0}
+.sw{grid-column:11/-1;justify-self:end;display:flex;border:1px solid var(--ink)}
+.sw button{font:600 13px Inter,sans-serif;min-width:44px;min-height:36px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav ul a b{color:var(--acc);font-weight:500;margin-right:6px;font-variant-numeric:tabular-nums}
+.hero{padding-top:clamp(24px,4vw,56px)}
+.name{grid-column:1/-1;font-weight:800;font-size:clamp(68px,16.5vw,212px);line-height:.84;letter-spacing:-.035em;margin-left:-.045em;padding-bottom:clamp(24px,3vw,40px)}
+.name span{color:var(--acc)}
+.top{grid-column:1/-1;border-top:2px solid var(--rule);padding-top:16px}
+.role{grid-column:1/4;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:16px;line-height:1.35;color:var(--acc)}
+.lede{grid-column:4/10;font-family:"Inter Tight",sans-serif;font-weight:500;font-size:clamp(20px,1.9vw,24px);line-height:1.3;letter-spacing:-.01em;margin:0}
+.cta{grid-column:4/10;display:flex;flex-wrap:wrap;align-items:flex-start;align-self:start;gap:12px;margin-top:28px}
+.facts{grid-column:10/-1;grid-row:1/3;margin:0}
+.facts div{padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid var(--hair)}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:0;font-weight:500;font-size:15px;line-height:1.35}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.figs{margin-top:clamp(40px,5vw,72px);border-top:2px solid var(--rule)}
+.fig{grid-column:span 3;padding:16px 12px 0 0;border-left:1px solid var(--hair);padding-left:12px}
+.fig:first-child{border-left:0;padding-left:0}
+.fig b{display:block;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(44px,5.6vw,80px);letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.fig b em{font-style:normal;color:var(--acc)}
+.fig b small{font-size:.38em;letter-spacing:-.01em;margin-left:.15em;font-weight:700}
+.fig span{display:block;margin-top:10px;font-size:13px;color:var(--mute);max-width:24ch}
+.aff{margin-top:28px;border-top:1px solid var(--hair);padding-top:14px}
+.aff li{grid-column:span 3;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(17px,1.6vw,21px);letter-spacing:-.015em;line-height:1.2}
+.aff span{display:block;font-family:Inter,sans-serif;font-weight:400;font-size:13px;letter-spacing:0;color:var(--mute);margin-bottom:4px}
+section.sec{padding-top:clamp(56px,7vw,104px)}
+.sec>.grid{border-top:2px solid var(--rule);padding-top:16px;width:calc(min(1240px,100%) - 2 * max(4vw,16px));margin-inline:auto;padding-left:0;padding-right:0}
+.lbl{grid-column:1/4;align-self:start}
+@media(min-width:1001px){.lbl{position:sticky;top:76px}}
+.no{display:block;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:16px;color:var(--acc);font-variant-numeric:tabular-nums;margin-bottom:6px}
+.lbl h2{font-size:clamp(28px,2.9vw,36px);letter-spacing:-.03em}
+.lbl p{margin-top:14px;font-size:14px;color:var(--mute);max-width:30ch}
+.main{grid-column:4/-1;display:grid;grid-template-columns:subgrid}
+.full{grid-column:1/-1}
+.row{grid-column:1/-1;display:grid;grid-template-columns:subgrid;padding:18px 0;border-bottom:1px solid var(--hair)}
+.row:first-child{padding-top:0}
+.meta{grid-column:1/4;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;padding-right:8px}
+.meta b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.text{grid-column:4/-1}
+.intro{grid-column:1/-1;font-family:"Inter Tight",sans-serif;font-weight:500;font-size:clamp(20px,1.9vw,24px);line-height:1.3;letter-spacing:-.01em;max-width:34em;margin-bottom:28px}
+.text h3,.meta h3{font-size:20px;margin-bottom:4px;color:var(--ink)}
+.org{font-weight:500;margin-bottom:12px}
+.bul li{position:relative;padding-left:18px;margin-bottom:8px}
+.bul li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--acc)}
+.bul.lined li{padding-top:8px;padding-bottom:8px;margin:0;border-bottom:1px solid var(--hair)}
+.bul.lined li:first-child{padding-top:0}
+.bul.lined li::before{top:calc(8px + .62em)}
+.bul.lined li:first-child::before{top:.62em}
+.bul.lined li:last-child{border-bottom:0}
+.bul strong{font-weight:600}
+.meta .claim{color:var(--ink);font-size:15px;line-height:1.4;margin:6px 0 12px}
+.std{font-size:13px;line-height:1.5;color:var(--mute)}
+.std b{color:var(--ink);font-weight:600;display:block}
+.tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;border:1px solid var(--ink);padding:2px 8px}
+.pub{margin-top:14px;padding:12px 14px;background:var(--tint);border-left:3px solid var(--acc);font-size:15px}
+.lang{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center;padding:12px 0;border-bottom:1px solid var(--hair)}
+.lang .meta{color:var(--ink);font-weight:600;font-size:15px}
+.scale{grid-column:4/9;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.scale span{height:12px;background:var(--hair)}
+.scale span.on{background:var(--acc)}
+.scale.key span{height:auto;background:none;font-size:13px;color:var(--mute)}
+.lvl{grid-column:9/-1;font-size:14px;white-space:nowrap}
+.chart .lc{display:grid;grid-template-columns:minmax(150px,1.75fr) repeat(7,minmax(0,1fr));font-size:14px}
+.lc .ph{padding:0 6px 10px;border-left:1px solid var(--hair);font-weight:600;line-height:1.2}
+.lc .ph:nth-child(2){border-left:0}
+.lc .ph small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
+.lc .lab{grid-column:1;padding:15px 10px 15px 0;border-top:1px solid var(--hair);font-weight:600;line-height:1.25;hyphens:auto;overflow-wrap:anywhere}
+.lc .lab small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.lc .cell{grid-column:2/-1;border-top:1px solid var(--hair);background-image:linear-gradient(to right,var(--hair) 1px,transparent 1px);background-size:calc(100% / 7) 100%}
+.lc .bar{align-self:center;height:20px;margin:0 2px;position:relative;z-index:1}
+.lc .bar.acc{background:var(--acc)}
+.lc .bar.ink{background:var(--ink);height:5px}
+.lc .bar.fade{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 25%,transparent),var(--acc))}
+.lc .exp{grid-column:8;align-self:center;justify-self:center;width:16px;height:16px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--bg);position:relative;z-index:2}
+.lc .exp.ring{background:var(--bg);border:3px solid var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:18px;height:10px;background:var(--acc);margin-right:8px;vertical-align:middle}
+.legend i.k{background:var(--ink);height:4px}
+.legend i.d{width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.legend i.r{width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.contact{margin-top:clamp(72px,9vw,128px);background:var(--band);color:#fff}
+.contact .grid{padding-top:16px;padding-bottom:clamp(48px,6vw,88px);border-top:2px solid #fff}
+.contact .wrap{padding-top:clamp(40px,5vw,72px)}
+.contact .no{color:#fff}
+.contact .lbl h2{color:#fff}
+.contact .main{display:block}
+.contact .big{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(36px,5.6vw,76px);line-height:1;letter-spacing:-.045em;margin:0 0 28px;max-width:17ch;text-wrap:balance}
+.contact .mail{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(22px,2.8vw,36px);letter-spacing:-.02em;color:#fff;overflow-wrap:anywhere}
+.contact .mail:hover{color:#fff;text-decoration-thickness:3px}
+.contact .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.contact .btn{background:#fff;color:#111;border-color:#fff}
+.contact .btn:hover{background:#111;border-color:#111;color:#fff}
+.contact .btn.ghost{background:transparent;color:#fff}
+.contact .meta-line{margin-top:24px;font-size:14px}
+.copied{font-size:14px;align-self:center}
+footer .grid{padding-top:18px;padding-bottom:28px;font-size:13px;color:var(--mute)}
+footer span:first-child{grid-column:1/4}
+footer span:last-child{grid-column:4/-1}
+@media(max-width:1100px){
+.lede,.cta{grid-column:4/-1}
+.facts{grid-column:4/-1;grid-row:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g);margin-top:28px}
+}
+@media(max-width:1000px){
+nav ul{grid-column:1/-1}
+.mark{grid-column:1/9;padding-top:10px}
+.sw{grid-column:9/-1;grid-row:1;margin-top:10px}
+.role,.lede,.cta,.facts,.lbl,.main{grid-column:1/-1}
+.role{margin-bottom:12px}
+.lbl{margin-bottom:24px}
+.fig{grid-column:span 6}
+.fig:nth-child(3){border-left:0;padding-left:0}
+.fig:nth-child(n+3){margin-top:24px}
+.aff li{grid-column:span 6;margin-bottom:14px}
+}
+@media(max-width:600px){
+:root{--g:16px}
+nav ul{gap:0 14px;font-size:14px}
+nav ul a b{display:none}
+.main,.row,.lang{display:block}
+.meta{margin-bottom:8px;padding:0}
+.lang{display:grid;grid-template-columns:6em minmax(0,1fr) 5.5em;gap:10px}
+.lang .meta{margin:0}
+.scale.key{margin-left:calc(6em + 10px);margin-right:calc(5.5em + 10px)}
+.facts{grid-template-columns:minmax(0,1fr)}
+.chart .lc{grid-template-columns:minmax(76px,1fr) repeat(7,minmax(0,1fr));font-size:13px}
+.lc .ph{padding:0 2px 8px;font-size:12px}
+.lc .ph small,.lc .lab small,.lc .ph .full{display:none}
+.lc .lab{padding-right:6px;font-size:13px}
+.lc .exp{width:12px;height:12px}
+}
+@media(min-width:601px){.lc .ph .short{display:none}}
+@media(prefers-reduced-motion:no-preference){
+.lc .bar{transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media print{nav,.cta,.contact .acts{display:none}.contact{background:none;color:#000}.contact .mail,.contact .lbl h2,.contact .no{color:#000}.lbl{position:static}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap grid">
+    <a class="mark" href="#"><i aria-hidden="true"></i>Yuhao He</a>
+    <ul data-l="en">
+      <li><a href="#education"><b>01</b>Education</a></li>
+      <li><a href="#industry"><b>02</b>Industry</a></li>
+      <li><a href="#research"><b>03</b>Research</a></li>
+      <li><a href="#skills"><b>04</b>Skills</a></li>
+      <li><a href="#contact"><b>05</b>Contact</a></li>
+    </ul>
+    <ul data-l="fr">
+      <li><a href="#formation"><b>01</b>Formation</a></li>
+      <li><a href="#industrie"><b>02</b>Industrie</a></li>
+      <li><a href="#recherche"><b>03</b>Recherche</a></li>
+      <li><a href="#competences"><b>04</b>Compétences</a></li>
+      <li><a href="#contact-fr"><b>05</b>Contact</a></li>
+    </ul>
+    <div class="sw" role="group" aria-label="Language"><button type="button" data-set="en" lang="en">EN</button><button type="button" data-set="fr" lang="fr">FR</button></div>
+  </div>
+</nav>
+
+<div data-l="en" lang="en">
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="grid">
+      <h1 class="name">Yuhao He<span>.</span></h1>
+    </div>
+    <div class="grid top">
+      <p class="role">Pharmacovigilance<br>Genomics research<br>Data analysis</p>
+      <p class="lede">Drug development Master's student at Université Paris-Saclay. I have processed 1,100+ safety cases in pharmacovigilance at Zambon and spent nearly three years in genomics research at the Chinese Academy of Sciences, building the data pipelines behind it.</p>
+      <dl class="facts">
+        <div><dt>Available</dt><dd>From May 2027, 3–4-month internship</dd></div>
+        <div><dt>Based in</dt><dd>Paris, France</dd></div>
+        <div><dt>Programme</dt><dd>Master D²HP, Université Paris-Saclay</dd></div>
+        <div><dt>Languages</dt><dd>Chinese (native), English (C2), French (basic, learning)</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn" href="mailto:yuhao@yuhaohe.com?subject=Internship%20opportunity">Email me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/yuhao-h">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="grid figs">
+      <div class="fig"><b>1,100<em>+</em></b><span>ICSRs processed end to end in Oracle Argus Safety</span></div>
+      <div class="fig"><b>9<small>months</small></b><span>in a pharmaceutical drug safety team</span></div>
+      <div class="fig"><b>2</b><span>research projects led, one paper under peer review</span></div>
+      <div class="fig"><b>8.0</b><span>IELTS overall; GCP ICH E6(R3) certified</span></div>
+    </div>
+    <ul class="grid aff" aria-label="Institutions">
+      <li><span>Master</span>Université Paris-Saclay</li>
+      <li><span>Pharmacovigilance</span>Zambon</li>
+      <li><span>Research</span>Chinese Academy of Sciences</li>
+      <li><span>BSc</span>Shanghai Normal University</li>
+    </ul>
+  </div>
+</header>
+
+<section class="sec" id="education">
+  <div class="wrap grid">
+    <div class="lbl"><span class="no">01</span><h2>Education</h2></div>
+    <div class="main">
+      <article class="row">
+        <div class="meta"><b>Sep 2026 – Jun 2028</b>Orsay, France</div>
+        <div class="text">
+          <h3>Master D²HP, Development of Drugs and Health Products</h3>
+          <p class="org">Université Paris-Saclay, Faculté de Pharmacie</p>
+          <p class="mute">Pharmacology, toxicology, infectious diseases, immunopathology, cancer cell biology.</p>
+        </div>
+      </article>
+      <article class="row">
+        <div class="meta"><b>Sep 2022 – Jun 2026</b>Shanghai, China</div>
+        <div class="text">
+          <h3>BSc Biological Sciences</h3>
+          <p class="org">Shanghai Normal University</p>
+          <p class="mute">Average 85.9/100.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="industry">
+  <div class="wrap grid">
+    <div class="lbl"><span class="no">02</span><h2>Industry</h2></div>
+    <div class="main">
+      <article class="row">
+        <div class="meta"><b>Sep 2025 – May 2026</b>Shanghai, China</div>
+        <div class="text">
+          <h3>Drug Safety (Pharmacovigilance) Intern</h3>
+          <p class="org">Zambon</p>
+          <ul class="bul">
+            <li><strong>Case processing.</strong> Processed 1,100+ domestic and international ICSRs end to end in Oracle Argus Safety, peaking above 160 a month, from spontaneous, literature, solicited and partner sources, including fatal and special-situation cases.</li>
+            <li><strong>Assessment and submission.</strong> MedDRA coding, seriousness, expectedness and causality assessment, English narratives and follow-up; peer quality control; E2B(R3) submissions within NMPA timelines.</li>
+            <li><strong>Aggregate reporting and compliance.</strong> Drafted PSUR sections and line listings, contributed to the annual PV report and joined signal reviews; maintained the PSMF and SOPs and helped prepare audits and a regulatory inspection.</li>
+            <li><strong>Cross-functional work.</strong> Worked with headquarters across time zones, trained teams on AE reporting and supported Medical Affairs with literature reviews, translation and promotional review.</li>
+          </ul>
+          <div class="tags"><span>Argus Safety</span><span>MedDRA</span><span>E2B(R3)</span><span>PSUR</span><span>PSMF</span><span>NMPA GVP</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="research">
+  <div class="wrap grid">
+    <div class="lbl"><span class="no">03</span><h2>Research</h2></div>
+    <div class="main">
+      <article class="row">
+        <div class="meta"><b>Jul 2023 – Apr 2026</b>Shanghai, China</div>
+        <div class="text">
+          <h3>Research Intern, Genomics and Evolutionary Biology</h3>
+          <p class="org">CAS Centre for Excellence in Molecular Plant Sciences (CEMPS)</p>
+          <ul class="bul">
+            <li>Led an end-to-end phylogenomic study of chloroplast genomes: quality control, assembly, maximum-likelihood and Bayesian inference, conflict analysis and selection tests (IQ-TREE, MrBayes, PAML, R).</li>
+            <li>Built reproducible HPC pipelines for large-scale sequencing data.</li>
+            <li>Ran structured literature searches and drafted manuscript sections; presented at an academic conference and mentored junior researchers.</li>
+          </ul>
+          <div class="pub"><b>Co-author, under peer review.</b> Chloroplast Genomic Insights into the Phylogenetic Relationships and Evolutionary Diversification of <i>Quercus</i> Section <i>Cerris</i> (Fagaceae).</div>
+        </div>
+      </article>
+      <article class="row">
+        <div class="meta"><b>Dec 2023 – Nov 2024</b>Shanghai, China</div>
+        <div class="text">
+          <h3>Project Lead, Shanghai Municipal Undergraduate Innovation Programme</h3>
+          <p class="org">Resource-efficient ex situ conservation strategies for Styracaceae</p>
+          <ul class="bul">
+            <li>Secured municipal funding, managed the budget and led a three-person team from design to defence.</li>
+            <li>Co-developed ensemble species distribution models (random forest, XGBoost; R/biomod2, GIS) to forecast habitat shifts.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec" id="skills">
+  <div class="wrap grid">
+    <div class="lbl"><span class="no">04</span><h2>Skills and leadership</h2></div>
+    <div class="main">
+      <div class="row"><div class="meta"><b>Drug safety</b></div><p class="text">Oracle Argus Safety, MedDRA, E2B(R3), ICSRs, PSURs, PSMF, signal review; ICH E2 guidelines, NMPA GVP</p></div>
+      <div class="row"><div class="meta"><b>Research</b></div><p class="text">Comparative genomics, phylogenomics, species distribution modelling, molecular biology wet-lab techniques; systematic review and meta-analysis</p></div>
+      <div class="row"><div class="meta"><b>Data</b></div><p class="text">Python, R, Shell, Linux/HPC, Git and GitHub, APIs, GIS; biostatistics, machine learning</p></div>
+      <div class="row"><div class="meta"><b>Certifications</b></div><p class="text">Good Clinical Practice ICH E6(R3), NIDA and NIHR (2026); IELTS 8.0 (2025)</p></div>
+      <div class="row"><div class="meta"><b>Languages</b></div><p class="text">Chinese (native), English (C2), French (basic, currently learning)</p></div>
+      <div class="row">
+        <div class="meta"><b>Leadership</b></div>
+        <ul class="text bul">
+          <li>Class Representative, Master D²HP, Paris-Saclay (2026 – now); built the class's <a href="https://d2hp-calendar.yuhaohe.com">course calendar</a> on the Google Calendar API</li>
+          <li>Class Representative, BSc, Shanghai Normal University (2022 – 2026)</li>
+          <li>Head of Arts and Culture, Student Union (2022 – 2024); organised events for 50+ participants</li>
+        </ul>
+      </div>
+      <div class="row"><div class="meta"><b>Interests</b></div><p class="text">Volunteering, Portuguese, trail running, orienteering, photography, graphic design</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div class="lbl"><span class="no">05</span><h2>Contact</h2></div>
+      <div class="main">
+        <p class="big">Available for a 3–4-month internship from May 2027.</p>
+        <a class="mail" href="mailto:yuhao@yuhaohe.com?subject=Internship%20opportunity">yuhao@yuhaohe.com</a>
+        <div class="acts">
+          <button class="btn copy" type="button" data-ok="Copied." data-ko="Select the address above to copy it.">Copy email</button>
+          <a class="btn ghost" href="https://www.linkedin.com/in/yuhao-h">linkedin.com/in/yuhao-h</a>
+          <span class="copied" role="status" aria-live="polite"></span>
+        </div>
+        <p class="meta-line">Paris, France. Full CV and references available on request.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div data-l="fr" lang="fr">
+<header class="hero" id="haut">
+  <div class="wrap">
+    <div class="grid">
+      <h1 class="name">Yuhao He<span>.</span></h1>
+    </div>
+    <div class="grid top">
+      <p class="role">Pharmacovigilance<br>Recherche en génomique<br>Analyse de données</p>
+      <p class="lede">En Master de développement du médicament à l’Université Paris-Saclay. J’ai traité plus de 1&#8239;100 cas de pharmacovigilance chez Zambon et mené près de trois ans de recherche en génomique à l’Académie chinoise des sciences, en développant les pipelines de données associés.</p>
+      <dl class="facts">
+        <div><dt>Disponibilité</dt><dd>À partir de mai 2027, stage de 3 à 4 mois</dd></div>
+        <div><dt>Ville</dt><dd>Paris, France</dd></div>
+        <div><dt>Formation</dt><dd>Master D²HP, Université Paris-Saclay</dd></div>
+        <div><dt>Langues</dt><dd>Chinois (langue maternelle), anglais (C2), français (notions, en cours d’apprentissage)</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn" href="mailto:yuhao@yuhaohe.com?subject=Proposition%20de%20stage">M’écrire</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/yuhao-h">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="grid figs">
+      <div class="fig"><b>1&#8239;100<em>+</em></b><span>ICSR traités de bout en bout dans Oracle Argus Safety</span></div>
+      <div class="fig"><b>9<small>mois</small></b><span>au sein d’une équipe de pharmacovigilance industrielle</span></div>
+      <div class="fig"><b>2</b><span>projets de recherche dirigés, dont un article en cours d’évaluation</span></div>
+      <div class="fig"><b>8,0</b><span>IELTS&#8239;; certifié BPC ICH E6(R3)</span></div>
+    </div>
+    <ul class="grid aff" aria-label="Établissements">
+      <li><span>Master</span>Université Paris-Saclay</li>
+      <li><span>Pharmacovigilance</span>Zambon</li>
+      <li><span>Recherche</span>Académie chinoise des sciences</li>
+      <li><span>Licence</span>Université normale de Shanghai</li>
+    </ul>
+  </div>
+</header>
+
+<section class="sec" id="formation">
+  <div class="wrap grid">
+    <div class="lbl"><span class="no">01</span><h2>Formation</h2></div>
+    <div class="main">
+      <article class="row">
+        <div class="meta"><b>Sept. 2026 – juin 2028</b>Orsay, France</div>
+        <div class="text">
+          <h3>Master D²HP, Sciences du Médicament et des Produits de Santé</h3>
+          <p class="org">Université Paris-Saclay, Faculté de Pharmacie</p>
+          <p class="mute">Pharmacologie, toxicologie, maladies infectieuses, immunopathologie, biologie cellulaire du cancer.</p>
+        </div>
+      </article>
+      <article class="row">
+        <div class="meta"><b>Sept. 2022 – juin 2026</b>Shanghai, Chine</div>
+        <div class="text">
+          <h3>Licence (BSc) en sciences biologiques</h3>
+          <p class="org">Université normale de Shanghai</p>
+          <p class="mute">Moyenne&#8239;: 85,9/100.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="industrie">
+  <div class="wrap grid">
+    <div class="lbl"><span class="no">02</span><h2>Industrie</h2></div>
+    <div class="main">
+      <article class="row">
+        <div class="meta"><b>Sept. 2025 – mai 2026</b>Shanghai, Chine</div>
+        <div class="text">
+          <h3>Stagiaire en pharmacovigilance (Drug Safety)</h3>
+          <p class="org">Zambon</p>
+          <ul class="bul">
+            <li><strong>Traitement des cas.</strong> Traitement de bout en bout de plus de 1&#8239;100 ICSR nationaux et internationaux dans Oracle Argus Safety, avec un pic à plus de 160 cas par mois, issus de notifications spontanées, de la littérature, de programmes sollicités et de partenaires, y compris des cas fatals et des situations particulières.</li>
+            <li><strong>Évaluation et transmission.</strong> Codage MedDRA, évaluation de la gravité, du caractère attendu et de l’imputabilité, rédaction des narratifs en anglais et suivi des cas&#8239;; contrôle qualité des cas de l’équipe&#8239;; transmissions E2B(R3) dans les délais de la NMPA.</li>
+            <li><strong>Rapports périodiques et conformité.</strong> Rédaction de sections de PSUR et de listings de cas, contribution au rapport annuel de pharmacovigilance et participation aux revues de signaux&#8239;; mise à jour du PSMF et des procédures (SOP), préparation d’audits et d’une inspection réglementaire.</li>
+            <li><strong>Travail transversal.</strong> Collaboration avec le siège sur plusieurs fuseaux horaires, formation des équipes à la déclaration des événements indésirables et appui aux Affaires médicales (revues de littérature, traduction, revue des supports promotionnels).</li>
+          </ul>
+          <div class="tags"><span>Argus Safety</span><span>MedDRA</span><span>E2B(R3)</span><span>PSUR</span><span>PSMF</span><span>GVP NMPA</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="recherche">
+  <div class="wrap grid">
+    <div class="lbl"><span class="no">03</span><h2>Recherche</h2></div>
+    <div class="main">
+      <article class="row">
+        <div class="meta"><b>Juil. 2023 – avr. 2026</b>Shanghai, Chine</div>
+        <div class="text">
+          <h3>Stagiaire de recherche, génomique et biologie évolutive</h3>
+          <p class="org">CAS Centre for Excellence in Molecular Plant Sciences (CEMPS), Académie chinoise des sciences</p>
+          <ul class="bul">
+            <li>Conduite de bout en bout d’une étude phylogénomique de génomes chloroplastiques&#8239;: contrôle qualité, assemblage, inférence par maximum de vraisemblance et bayésienne, analyse des conflits et tests de sélection (IQ-TREE, MrBayes, PAML, R).</li>
+            <li>Développement de pipelines HPC reproductibles pour des données de séquençage à grande échelle.</li>
+            <li>Recherches bibliographiques structurées et rédaction de sections de manuscrit&#8239;; présentation lors d’un congrès scientifique et encadrement d’étudiants plus jeunes.</li>
+          </ul>
+          <div class="pub"><b>Co-auteur, article en cours d’évaluation.</b> Chloroplast Genomic Insights into the Phylogenetic Relationships and Evolutionary Diversification of <i>Quercus</i> Section <i>Cerris</i> (Fagaceae).</div>
+        </div>
+      </article>
+      <article class="row">
+        <div class="meta"><b>Déc. 2023 – nov. 2024</b>Shanghai, Chine</div>
+        <div class="text">
+          <h3>Chef de projet, programme municipal d’innovation de Shanghai pour étudiants de licence</h3>
+          <p class="org">Stratégies de conservation ex situ économes en ressources pour les Styracaceae</p>
+          <ul class="bul">
+            <li>Obtention d’un financement municipal, gestion du budget et direction d’une équipe de trois personnes, de la conception à la soutenance.</li>
+            <li>Co-développement de modèles d’ensemble de distribution d’espèces (random forest, XGBoost&#8239;; R/biomod2, SIG) pour prévoir l’évolution des habitats.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="competences">
+  <div class="wrap grid">
+    <div class="lbl"><span class="no">04</span><h2>Compétences et engagement</h2></div>
+    <div class="main">
+      <div class="row"><div class="meta"><b>Pharmacovigilance</b></div><p class="text">Oracle Argus Safety, MedDRA, E2B(R3), ICSR, PSUR, PSMF, revue de signaux&#8239;; lignes directrices ICH E2, GVP de la NMPA</p></div>
+      <div class="row"><div class="meta"><b>Recherche</b></div><p class="text">Génomique comparative, phylogénomique, modélisation de la distribution des espèces, techniques de biologie moléculaire en laboratoire&#8239;; revue systématique et méta-analyse</p></div>
+      <div class="row"><div class="meta"><b>Données</b></div><p class="text">Python, R, Shell, Linux/HPC, Git et GitHub, API, SIG&#8239;; biostatistique, apprentissage automatique</p></div>
+      <div class="row"><div class="meta"><b>Certifications</b></div><p class="text">Bonnes pratiques cliniques ICH E6(R3), NIDA et NIHR (2026)&#8239;; IELTS 8,0 (2025)</p></div>
+      <div class="row"><div class="meta"><b>Langues</b></div><p class="text">Chinois (langue maternelle), anglais (C2), français (notions, en cours d’apprentissage)</p></div>
+      <div class="row">
+        <div class="meta"><b>Engagement</b></div>
+        <ul class="text bul">
+          <li>Délégué de promotion, Master D²HP, Paris-Saclay (depuis 2026)&#8239;; création du <a href="https://d2hp-calendar.yuhaohe.com">calendrier des cours</a> de la promotion via l’API Google Calendar</li>
+          <li>Délégué de promotion, licence, Université normale de Shanghai (2022 – 2026)</li>
+          <li>Responsable Arts et Culture, bureau des étudiants (2022 – 2024)&#8239;; organisation d’événements de plus de 50 participants</li>
+        </ul>
+      </div>
+      <div class="row"><div class="meta"><b>Centres d’intérêt</b></div><p class="text">Bénévolat, portugais, trail, course d’orientation, photographie, design graphique</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact-fr">
+  <div class="wrap">
+    <div class="grid">
+      <div class="lbl"><span class="no">05</span><h2>Contact</h2></div>
+      <div class="main">
+        <p class="big">Disponible pour un stage de 3 à 4 mois à partir de mai&nbsp;2027.</p>
+        <a class="mail" href="mailto:yuhao@yuhaohe.com?subject=Proposition%20de%20stage">yuhao@yuhaohe.com</a>
+        <div class="acts">
+          <button class="btn copy" type="button" data-ok="Adresse copiée." data-ko="Sélectionnez l’adresse ci-dessus pour la copier.">Copier l’adresse</button>
+          <a class="btn ghost" href="https://www.linkedin.com/in/yuhao-h">linkedin.com/in/yuhao-h</a>
+          <span class="copied" role="status" aria-live="polite"></span>
+        </div>
+        <p class="meta-line">Paris, France. CV complet et références sur demande.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap grid">
+    <span>© 2026 Yuhao He</span>
+    <span>yuhaohe.com</span>
+  </div>
+</footer>
+
+<script>
+{
+  const root=document.documentElement,btns=[...document.querySelectorAll('.sw button')];
+  const setLang=(l,save)=>{root.dataset.lang=l;root.lang=l;btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l)));if(save){try{localStorage.setItem('lang',l)}catch(e){}}};
+  setLang(root.dataset.lang||'en',false);
+  btns.forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.set,true);window.scrollTo({top:0})}));
+  const frIds=['fr','haut','formation','industrie','recherche','competences','contact-fr'];
+  window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='fr'||h==='en')setLang(h,true);else if(frIds.includes(h)&&root.dataset.lang!=='fr')setLang('fr',false)});
+  document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+    const out=btn.parentElement.querySelector('.copied');
+    try{await navigator.clipboard.writeText('yuhao@yuhaohe.com');out.textContent=btn.dataset.ok}
+    catch(e){out.textContent=btn.dataset.ko}
+    setTimeout(()=>{out.textContent=''},2500);
+  }));
+}
+</script>
+</body>
+</html>
