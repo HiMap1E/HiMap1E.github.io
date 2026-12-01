@@ -181,6 +181,20 @@ nav ul a b{display:none}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
 @media print{nav,.cta,.contact .acts{display:none}.contact{background:none;color:#000}.contact .mail,.contact .lbl h2,.contact .no{color:#000}.lbl{position:static}}
+/* skills as grey cards */
+#skills .main,#competences .main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+#skills .row,#competences .row{grid-column:auto;display:block}
+#skills .row .meta,#competences .row .meta{padding:0;margin-bottom:6px}
+#skills .row .meta b,#competences .row .meta b{font-family:"Inter Tight",sans-serif;font-size:17px}
+#skills .row:has(ul),#competences .row:has(ul){grid-column:1/-1;order:10}
+#skills .row ul,#competences .row ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+#skills .row li,#competences .row li{margin:0;padding:10px 0 0;border-top:1px solid var(--hair)}
+#skills .row li::before,#competences .row li::before{display:none}
+@media(max-width:700px){#skills .main,#competences .main{grid-template-columns:minmax(0,1fr)}#skills .row ul,#competences .row ul{grid-template-columns:minmax(0,1fr)}}
+
+#skills .row,#competences .row{background:var(--tint);border:0;padding:16px 18px 18px}
+.main>.row:last-child{border-bottom:0}
+.facts div:last-child{border-bottom:0;margin-bottom:0}
 </style>
 </head>
 <body>
@@ -346,7 +360,7 @@ nav ul a b{display:none}
         <a class="mail" href="mailto:yuhao@yuhaohe.com?subject=Internship%20opportunity">yuhao@yuhaohe.com</a>
         <div class="acts">
           <button class="btn copy" type="button" data-ok="Copied." data-ko="Select the address above to copy it.">Copy email</button>
-          <a class="btn ghost" href="https://www.linkedin.com/in/yuhao-h">linkedin.com/in/yuhao-h</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/yuhao-h">LinkedIn</a>
           <span class="copied" role="status" aria-live="polite"></span>
         </div>
         <p class="meta-line">Paris, France. Full CV and references available on request.</p>
@@ -496,7 +510,7 @@ nav ul a b{display:none}
         <a class="mail" href="mailto:yuhao@yuhaohe.com?subject=Proposition%20de%20stage">yuhao@yuhaohe.com</a>
         <div class="acts">
           <button class="btn copy" type="button" data-ok="Adresse copiée." data-ko="Sélectionnez l’adresse ci-dessus pour la copier.">Copier l’adresse</button>
-          <a class="btn ghost" href="https://www.linkedin.com/in/yuhao-h">linkedin.com/in/yuhao-h</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/yuhao-h">LinkedIn</a>
           <span class="copied" role="status" aria-live="polite"></span>
         </div>
         <p class="meta-line">Paris, France. CV complet et références sur demande.</p>
