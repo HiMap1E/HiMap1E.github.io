@@ -202,24 +202,33 @@ nav ul a b{display:none}
 .contact .grid::before{background:#fff}
 .sec>.grid,.top,.aff,.contact .grid{border-top-color:transparent !important}
 .name .ch{display:inline-block;color:inherit}
+.name .mask,.mw{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .02em .04em;margin:-.12em -.02em -.04em}
+.name .mask{padding-bottom:.08em;margin-bottom:-.08em;color:inherit}
+.name .dot{display:inline-block;color:var(--acc)}
 nav ul a{background:linear-gradient(var(--acc),var(--acc)) left calc(100% - 6px)/0 2px no-repeat;transition:background-size .3s ease}
 nav ul a:hover{background-size:100% 2px;color:inherit}
 .btn{transition:background-color .2s,border-color .2s,color .2s,transform .2s}
 .btn:hover{transform:translateY(-2px)}
-#skills .row,#competences .row{transition:transform .5s cubic-bezier(.2,.7,.1,1),box-shadow .35s,opacity .7s ease;transition-delay:calc(var(--d,0) * 90ms)}
+#skills .row,#competences .row{transition:transform .5s cubic-bezier(.2,.7,.1,1),opacity .5s ease;transition-delay:calc(var(--d,0) * 90ms)}
 #skills .row:hover,#competences .row:hover{transition-delay:0s}
-#skills .row:hover,#competences .row:hover{transform:translateY(-4px);box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
+#skills .row:hover,#competences .row:hover{transform:translateY(-2px)}
 @media(prefers-reduced-motion:no-preference){
 .js .rule-wait::before{transform:scaleX(0)}
-.js .name .ch{opacity:0;transform:translateY(.35em);animation:rise .9s cubic-bezier(.2,.7,.1,1) forwards;animation-delay:calc(var(--i) * 45ms + 80ms)}
-.js .name>span:not(.ch){display:inline-block;transform:scale(0);animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:.7s}
-.js .lede b{color:var(--mute);animation:ink .6s ease forwards;animation-delay:calc(var(--k) * 140ms + 900ms)}
-.js .reveal-wait{opacity:0;transform:translateY(18px)}
-.reveal{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--d,0) * 90ms)}
-@media print{.js .reveal-wait{opacity:1;transform:none}}
-@keyframes rise{to{opacity:1;transform:none}}
-@keyframes pop{to{transform:scale(1)}}
-@keyframes ink{to{color:var(--ink)}}
+.js .name .ch{transform:translateY(108%);animation:up 1.1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i) * 38ms + 120ms)}
+.js .name .dot{opacity:0;transform:translateY(-.5em);animation:drop .6s cubic-bezier(.16,1,.3,1) forwards;animation-delay:.6s}
+.js .lede b{background:linear-gradient(90deg,var(--ink) 0 50%,var(--mute) 50% 100%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep .6s cubic-bezier(.65,0,.35,1) forwards;animation-delay:calc(var(--k) * 70ms + 550ms)}
+.js .reveal-wait{opacity:0;transform:translateY(12px)}
+.reveal{transition:opacity .5s ease,transform .7s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0) * 60ms)}
+.js .lbl.reveal-wait{opacity:1;transform:none}
+.js .lbl.reveal-wait .mi,.js .contact .reveal-wait .mi{transform:translateY(108%)}
+.mi{display:inline-block;transition:transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--w,0) * 45ms + 80ms)}
+.js .lbl.reveal-wait .no{opacity:0}
+.lbl .no{transition:opacity .8s ease .2s}
+.js .contact .big.reveal-wait{opacity:1;transform:none}
+@media print{.js .reveal-wait{opacity:1;transform:none}.js .reveal-wait .mi{transform:none}}
+@keyframes up{to{transform:none}}
+@keyframes drop{to{opacity:1;transform:none}}
+@keyframes sweep{to{background-position:0 0}}
 }
 @media(prefers-reduced-motion:reduce){.btn:hover,#skills .row:hover,#competences .row:hover{transform:none}}
 </style>
@@ -383,7 +392,7 @@ nav ul a:hover{background-size:100% 2px;color:inherit}
     <div class="grid">
       <div class="lbl"><span class="no">05</span><h2>Contact</h2></div>
       <div class="main">
-        <p class="big">Available for a <span style="white-space:nowrap">3–4 month</span> internship from May 2027.</p>
+        <p class="big">Available for a 3–4&nbsp;month internship from May&nbsp;2027.</p>
         <a class="mail" href="mailto:yuhao@yuhaohe.com?subject=Internship%20opportunity">yuhao@yuhaohe.com</a>
         <div class="acts">
           <button class="btn copy" type="button" data-ok="Copied." data-ko="Select the address above to copy it.">Copy email</button>
@@ -558,12 +567,20 @@ nav ul a:hover{background-size:100% 2px;color:inherit}
 {
 
   /* motion setup */
+  const motion=matchMedia('(prefers-reduced-motion: no-preference)').matches;
   document.querySelectorAll('.name').forEach(h=>{
+    const label=h.textContent; h.setAttribute('aria-label',label);
+    const dot=h.querySelector('span'); if(dot) dot.className='dot';
     const t=h.firstChild; if(!t||t.nodeType!==3) return;
-    const frag=document.createDocumentFragment();
-    [...t.textContent].forEach((c,i)=>{if(c===' '){frag.append(' ');return}const sp=document.createElement('span');sp.className='ch';sp.style.setProperty('--i',i);sp.textContent=c;frag.append(sp)});
-    h.setAttribute('aria-label',h.textContent);t.replaceWith(frag);
+    const frag=document.createDocumentFragment(); let i=0;
+    t.textContent.split(' ').forEach((w,wi)=>{ if(wi) frag.append(' ');
+      const m=document.createElement('span'); m.className='mask'; m.setAttribute('aria-hidden','true');
+      [...w].forEach(c=>{const sp=document.createElement('span');sp.className='ch';sp.style.setProperty('--i',i++);sp.textContent=c;m.append(sp)});
+      frag.append(m)});
+    t.replaceWith(frag);
   });
+  const maskWords=el=>{const words=el.textContent.trim().split(/[ \n\t]+/);el.setAttribute('aria-label',el.textContent.trim());el.textContent='';words.forEach((w,k)=>{if(k)el.append(' ');const o=document.createElement('span');o.className='mw';o.setAttribute('aria-hidden','true');const i=document.createElement('span');i.className='mi';i.style.setProperty('--w',k);i.textContent=w;o.append(i);el.append(o)})};
+  document.querySelectorAll('.lbl h2,.contact .big').forEach(maskWords);
   document.querySelectorAll('.lede').forEach(p=>p.querySelectorAll('b').forEach((b,k)=>b.style.setProperty('--k',k)));
   const rules=[...document.querySelectorAll('.sec>.grid,.top,.aff,.contact .grid')];
   if('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches){
@@ -575,7 +592,7 @@ nav ul a:hover{background-size:100% 2px;color:inherit}
   const blocks=[...document.querySelectorAll('.lbl,.main>.row,.main>article,.aff li,.contact .main>*')];
   if('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches){
     const sib=new Map();
-    blocks.forEach(el=>{const k=el.parentElement;const n=sib.get(k)||0;sib.set(k,n+1);el.style.setProperty('--d',Math.min(n,4));el.classList.add('reveal','reveal-wait')});
+    blocks.forEach(el=>{const k=el.parentElement;const n=sib.get(k)||0;sib.set(k,n+1);el.style.setProperty('--d',Math.min(n,3));el.classList.add('reveal','reveal-wait')});
     const vh=innerHeight;
     blocks.forEach(el=>{const r=el.getBoundingClientRect();if(el.offsetParent===null)el.classList.remove('reveal-wait')});
     const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('reveal-wait');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
