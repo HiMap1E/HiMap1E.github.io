@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yuhao He</title>
 <meta name="description" content="Yuhao He: drug development Master's student at Université Paris-Saclay with nine months of pharmacovigilance experience (1,100+ ICSRs). Pharmacovigilance, genomics research and data analysis. Available for a 3–4 month internship from May 2027.">
-<script>{let l='en';try{const h=location.hash.slice(1);const saved=localStorage.getItem('lang');if(h==='fr'||['haut','formation','industrie','recherche','competences','contact-fr'].includes(h))l='fr';else if(h==='en')l='en';else if(saved)l=saved;else if((navigator.language||'').toLowerCase().startsWith('fr'))l='fr'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l}</script>
+<script>{let l='en';try{const h=location.hash.slice(1);const saved=localStorage.getItem('lang');if(h==='fr'||['haut','formation','industrie','recherche','competences','contact-fr'].includes(h))l='fr';else if(h==='en')l='en';else if(saved)l=saved;else if((navigator.language||'').toLowerCase().startsWith('fr'))l='fr'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l;document.documentElement.classList.add('js')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -195,6 +195,33 @@ nav ul a b{display:none}
 #skills .row,#competences .row{background:var(--tint);border:0;padding:20px}
 .main>.row:last-child{border-bottom:0}
 .facts div:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+
+/* motion: only when JS is on and the viewer allows motion; everything is fully visible without it */
+.sec>.grid,.top,.aff,.contact .grid{position:relative}
+.sec>.grid::before,.top::before,.aff::before,.contact .grid::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--rule);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.contact .grid::before{background:#fff}
+.sec>.grid,.top,.aff,.contact .grid{border-top-color:transparent !important}
+.name .ch{display:inline-block;color:inherit}
+nav ul a{background:linear-gradient(var(--acc),var(--acc)) left calc(100% - 6px)/0 2px no-repeat;transition:background-size .3s ease}
+nav ul a:hover{background-size:100% 2px;color:inherit}
+.btn{transition:background-color .2s,border-color .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+#skills .row,#competences .row{transition:transform .5s cubic-bezier(.2,.7,.1,1),box-shadow .35s,opacity .7s ease;transition-delay:calc(var(--d,0) * 90ms)}
+#skills .row:hover,#competences .row:hover{transition-delay:0s}
+#skills .row:hover,#competences .row:hover{transform:translateY(-4px);box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
+@media(prefers-reduced-motion:no-preference){
+.js .rule-wait::before{transform:scaleX(0)}
+.js .name .ch{opacity:0;transform:translateY(.35em);animation:rise .9s cubic-bezier(.2,.7,.1,1) forwards;animation-delay:calc(var(--i) * 45ms + 80ms)}
+.js .name>span:not(.ch){display:inline-block;transform:scale(0);animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:.7s}
+.js .lede b{color:var(--mute);animation:ink .6s ease forwards;animation-delay:calc(var(--k) * 140ms + 900ms)}
+.js .reveal-wait{opacity:0;transform:translateY(18px)}
+.reveal{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--d,0) * 90ms)}
+@media print{.js .reveal-wait{opacity:1;transform:none}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes ink{to{color:var(--ink)}}
+}
+@media(prefers-reduced-motion:reduce){.btn:hover,#skills .row:hover,#competences .row:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -529,6 +556,31 @@ nav ul a b{display:none}
 
 <script>
 {
+
+  /* motion setup */
+  document.querySelectorAll('.name').forEach(h=>{
+    const t=h.firstChild; if(!t||t.nodeType!==3) return;
+    const frag=document.createDocumentFragment();
+    [...t.textContent].forEach((c,i)=>{if(c===' '){frag.append(' ');return}const sp=document.createElement('span');sp.className='ch';sp.style.setProperty('--i',i);sp.textContent=c;frag.append(sp)});
+    h.setAttribute('aria-label',h.textContent);t.replaceWith(frag);
+  });
+  document.querySelectorAll('.lede').forEach(p=>p.querySelectorAll('b').forEach((b,k)=>b.style.setProperty('--k',k)));
+  const rules=[...document.querySelectorAll('.sec>.grid,.top,.aff,.contact .grid')];
+  if('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches){
+    rules.forEach(r=>r.classList.add('rule-wait'));
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('rule-wait');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    rules.forEach(r=>io.observe(r));
+    setTimeout(()=>rules.forEach(r=>{if(r.offsetParent===null){r.classList.remove('rule-wait')}}),50);
+  }
+  const blocks=[...document.querySelectorAll('.lbl,.main>.row,.main>article,.aff li,.contact .main>*')];
+  if('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches){
+    const sib=new Map();
+    blocks.forEach(el=>{const k=el.parentElement;const n=sib.get(k)||0;sib.set(k,n+1);el.style.setProperty('--d',Math.min(n,4));el.classList.add('reveal','reveal-wait')});
+    const vh=innerHeight;
+    blocks.forEach(el=>{const r=el.getBoundingClientRect();if(el.offsetParent===null)el.classList.remove('reveal-wait')});
+    const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('reveal-wait');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+    blocks.forEach(el=>{if(el.classList.contains('reveal-wait'))io2.observe(el)});
+  }
   const root=document.documentElement,btns=[...document.querySelectorAll('.sw button')];
   const setLang=(l,save)=>{root.dataset.lang=l;root.lang=l;btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l)));if(save){try{localStorage.setItem('lang',l)}catch(e){}}};
   setLang(root.dataset.lang||'en',false);
